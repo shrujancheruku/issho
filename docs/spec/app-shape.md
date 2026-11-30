@@ -32,7 +32,7 @@ The **activity types** are Make, Move, Play, Walk, Learn and Watch.
 - The strip holds the date and time, the languages the group shares, the group (with "you met at" and "runs Issho" markers), the stage, and check-in.
 - Below it is the plan exactly as anyone sees it. A plan is never drawn on a second screen, and a plan the person has signed up to shows its state ("you signed up, hear by") on the same page.
 - **Chat is a pane within that screen**, and within a crew's screen. There is no list of chats.
-- "Propose to a crew" is on every plan's page.
+- "Propose to a crew" is on every open plan's page, for someone in at least one crew. A visitor, someone in no crew, and a plan that opens again soon don't show it.
 
 ## You
 

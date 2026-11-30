@@ -19,7 +19,7 @@ Picks stay silent. There is no pair feature and no "you two matched" notice: gro
 
 ## Crew outings
 
-- **Two routes.** Any crew member can **propose** any of the city's open plans to the crew at any time: every plan's page has "propose to a crew". Otherwise Issho proposes one a week when nothing is in play, favouring plans no crew member has done. One proposal is live at a time.
+- **Two routes.** Any crew member can **propose** any of the city's open plans to the crew at any time: every open plan's page has "propose to a crew" for someone in a crew. Otherwise Issho proposes one a week when nothing is in play, favouring plans no crew member has done. One proposal is live at a time.
 - **Answering.** Crew members answer yes with times, or no. Who said yes is shown by name, inside the crew only. Once 3 or more overlap, Issho sets the date and it is an outing. A proposal with no quorum after 7 days lapses quietly.
 - **Crew-only.** A crew outing holds its crew members and nobody else. It does not add the crew members to the plan's signups, and nobody brings a guest to one ([People](people.md#guests)).
 - **Seats.** A crew outing holds 6, like any outing. Seats go in the order crew members said yes, among those whose times fit the date; the rest see "full". Issho never splits one proposal into two outings.
