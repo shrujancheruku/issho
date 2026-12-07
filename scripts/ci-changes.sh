@@ -27,8 +27,9 @@ esac
 # workspace files every install reads, and the tool pins. Left out, a break in
 # one of them would skip the jobs it breaks, and each would report as passing.
 shared='Makefile|\.github/workflows/ci\.yml|\.github/actions/.*|scripts/ci-.*|package\.json|pnpm-(lock|workspace)\.yaml|(.*/)?go\.(mod|sum)|go\.work(\.sum)?|tools/.*'
-# The Go side. docs/spec is here because the policy lint reads the spec's documents.
-go="(backend|proto|tools|docs/spec)/.*|go\.work(\.sum)?|buf(\.gen)?\.yaml"
+# The Go side. The spec is not here: only the policy lint reads it at run time
+# (the rest of the Go code mentions it in comments), so it has its own pattern.
+go="(backend|proto|tools)/.*|go\.work(\.sum)?|buf(\.gen)?\.yaml"
 # The TypeScript side. proto because the client is generated from it.
 ts="(apps|packages|proto|e2e)/.*|package\.json|pnpm-.*"
 
@@ -39,7 +40,7 @@ boundaries|^($shared|$go)$
 e2e|^($shared|scripts/e2e.*|backend/.*|supabase/templates/.*|$ts)$
 image|^($shared|scripts/image.*|backend/.*|apps/(app|web)/.*|packages/.*)$
 native-bundle|^($shared|scripts/native-.*|apps/app/.*|packages/.*|proto/.*|package\.json|pnpm-.*)$
-policy|^($shared|$go)$
+policy|^($shared|docs/spec/.*|$go)$
 proto-breaking|^($shared|scripts/proto-breaking.*|proto/.*|buf(\.gen)?\.yaml|tools/.*)$
 retention|^($shared|$go)$
 rpc-auth|^($shared|proto/.*|backend/.*|tools/.*|go\.work(\.sum)?|buf(\.gen)?\.yaml)$
