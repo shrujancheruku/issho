@@ -37,7 +37,7 @@ Asked once, at the first signup, in this order:
 3. **Gender**: woman, man, non-binary or prefer not to say; an answer is required, with one line saying why (so nobody is the only woman or the only man in a group). People who answer woman or non-binary are then offered the "only women and non-binary people" setting.
 4. **Spoken languages**: "Which languages can you comfortably hold a conversation in for a whole outing?" At least one, any language, no levels ([Languages](languages.md)).
 5. **"Do you live in Da Nang–Hoi An?"**: self-declared; "yes" means they are staying three months or more. Either answer is accepted.
-6. **The code of conduct.**
+6. **The code of conduct**: accepted by agreeing on its step, with no tick of its own.
 
 The consent ticks that go with the profile are in [Privacy](privacy.md#consent). Nothing is asked about home area, travel, usual availability, tastes, group size, energy or budget. Times are asked at each signup and prefilled from the person's last one.
 

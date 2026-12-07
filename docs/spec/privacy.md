@@ -11,7 +11,7 @@ From [Privacy and legal obligations in the product](https://github.com/shrujanch
 ## Consent
 
 - Asked at two moments, each for what is being collected then.
-  - **At sign-in:** keeping the email and city to hold a place and send the three waitlist emails; storing it outside Vietnam.
+  - **At sign-in,** after the code and only for a new email: one tick, keeping the email and city to hold a place and send the three waitlist emails. Storing the data outside Vietnam is not asked about, so an account can always be made; the owner accepts that risk until the lawyer's check before the public launch ([ADR 0004](../adr/0004-the-owner-operates-issho-until-the-public-launch.md)).
   - **At the first signup, with the profile:** using the profile's answers to form groups; showing a first name to the group; keeping attendance, feedback, picks and chat, which are treated as sensitive.
 - Every tick starts unticked and is recorded with the notice's version.
 - Every tick is required for its step. There are no optional purposes, because there is no analytics, marketing or tracking.
@@ -123,7 +123,7 @@ The tombstone disappears when it holds nothing. The privacy policy states all of
 - Drafted from this document, read by the owner, checked by the lawyer before the public launch.
 - Each carries a version and a date; old versions stay readable on the site.
 - One contact, the support address. `privacy@joinissho.com` delivers to it.
-- At sign-in both are linked beside the consent ticks, and continuing is agreeing. The code of conduct stays its own answer in the profile.
+- At sign-in both are linked beside the consent ticks, and continuing is agreeing. The code of conduct stays its own step in the profile, accepted by its "Agree" button with no tick of its own.
 
 The terms say:
 
