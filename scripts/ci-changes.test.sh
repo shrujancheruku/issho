@@ -22,7 +22,7 @@ all='backend boundaries e2e image native-bundle policy proto-breaking retention 
 want "a change to no file runs nothing" "" 
 want "an ADR runs nothing" "" docs/adr/0001-example.md
 want "the README runs nothing" "" README.md
-want "a spec document, which the policy lint reads" "backend boundaries policy retention" docs/spec/quality.md
+want "a spec document, which the policy lint reads" "policy" docs/spec/quality.md
 want "a backend package" "backend boundaries e2e image policy retention rpc-auth" backend/internal/staff/staff.go
 want "the app, which the web image builds" "e2e image native-bundle strings typescript" apps/app/src/app/index.tsx
 want "the admin" "e2e typescript" apps/admin/src/HealthPage.tsx
