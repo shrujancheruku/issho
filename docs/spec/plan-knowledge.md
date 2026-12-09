@@ -34,7 +34,7 @@ What a vouch adds for a meeting point or a stretch is in [Routes](routes.md).
 
 ## People who went
 
-- An attendee who answers "not as described" picks which stop was off, with an optional note. That is a correction on that piece ([Running Issho](running-issho.md#accuracy-reports) says when it makes the piece **doubted**), and a doubted piece is re-checked before its plans open again.
+- An attendee who answers "not as described" picks the stops that were off (one or more), with an optional note. Each pick is a correction on that stop's piece ([Running Issho](running-issho.md#accuracy-reports) says when it makes the piece **doubted**), and a doubted piece is re-checked before its plans open again.
 - New places from attendees go in as suggestions.
 - **Feedback renews a vouch and never creates one.** An outing renews every piece in its plan, as of that day, when at least 3 attendees answered "as described?" and all said yes. That counts for both re-check clocks below, for every plan that uses those pieces. A "no" doesn't renew.
 - A plan that keeps running keeps its pieces fresh; only pieces in idle plans need a visit.
