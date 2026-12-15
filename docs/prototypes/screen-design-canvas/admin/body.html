@@ -1,0 +1,453 @@
+<div data-theme="{{theme}}" lang="en" style="width:1280px;height:{{height}}px;position:relative;overflow:hidden;background:var(--ground);color:var(--text);font-family:var(--font-sans);display:flex;flex-direction:column">
+
+  <header class="ad-top">
+    <a href="Admin.dc.html" class="ad-logo"><span class="ad-sun" aria-hidden="true"></span>Issho <span class="ad-logo-sub">Admin</span></a>
+    <sc-if value="{{shell}}" hint-placeholder-val="{{true}}">
+      <div class="ad-who"><span>Da Nang–Hoi An</span><span><b>You</b> · Owner</span><a href="Admin-signin.dc.html" class="ad-tlink">Sign out</a></div>
+    </sc-if>
+  </header>
+
+  <!-- ============ Signing in: the email code, then the second step (TOTP). Every admin RPC needs it. ============ -->
+  <sc-if value="{{s.signin}}" hint-placeholder-val="{{false}}">
+    <div class="ad-gate">
+      <form class="ad-gcard" action="Admin-enrol.dc.html">
+        <h1 class="ad-h2">Sign in to the admin</h1>
+        <p class="ad-sub">For Issho staff. We’ll email you a 6-digit code, then ask for the code from your authenticator app.</p>
+        <label class="ad-label" for="ad-email">Email</label>
+        <input id="ad-email" class="ad-input" type="email" value="you@joinissho.com" style="margin-top:-12px">
+        <a href="Admin-enrol.dc.html" class="is-button">Send the code</a>
+        <p class="ad-small">Members sign in in the app. The admin is for the owner, moderators and readers.</p>
+      </form>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s.enrol}}" hint-placeholder-val="{{false}}">
+    <div class="ad-gate">
+      <form class="ad-gcard" style="width:560px" action="Admin.dc.html">
+        <h1 class="ad-h2">Set up your second step</h1>
+        <p class="ad-sub">The admin reaches people’s details, so it asks for a code from an authenticator app as well as your email. You set it up once.</p>
+        <ol class="ad-steps">
+          <li><span>Open an authenticator app on your phone, such as Google Authenticator or 1Password.</span></li>
+          <li><span>Scan this code with it.</span></li>
+        </ol>
+        <div class="ad-qr">
+          §QR§
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <p class="ad-small">Can’t scan it? Enter this key instead.</p>
+            <p class="ad-key">JBSW Y3DP EHPK 3PXP</p>
+          </div>
+        </div>
+        <ol class="ad-steps" start="3" style="counter-reset:s 2">
+          <li><span>Enter the 6-digit code the app shows.</span></li>
+        </ol>
+        <div class="ad-code" role="group" aria-label="6-digit code">
+          <input aria-label="Digit 1" value="4" inputmode="numeric"><input aria-label="Digit 2" value="1" inputmode="numeric"><input aria-label="Digit 3" value="8" inputmode="numeric"><input aria-label="Digit 4" value="" inputmode="numeric"><input aria-label="Digit 5" value="" inputmode="numeric"><input aria-label="Digit 6" value="" inputmode="numeric">
+        </div>
+        <p class="ad-small">It goes on by itself once the sixth digit is in. Lost your phone later? The owner removes your step and you set it up again.</p>
+      </form>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s.step}}" hint-placeholder-val="{{false}}">
+    <div class="ad-gate">
+      <form class="ad-gcard" action="Admin.dc.html">
+        <h1 class="ad-h2">Enter the code from your authenticator app</h1>
+        <p class="ad-sub">It’s been 12 hours since you last entered one.</p>
+        <div class="ad-code" role="group" aria-label="6-digit code">
+          <input aria-label="Digit 1" value="" inputmode="numeric"><input aria-label="Digit 2" value="" inputmode="numeric"><input aria-label="Digit 3" value="" inputmode="numeric"><input aria-label="Digit 4" value="" inputmode="numeric"><input aria-label="Digit 5" value="" inputmode="numeric"><input aria-label="Digit 6" value="" inputmode="numeric">
+        </div>
+        <p class="ad-small">Signed in as you@joinissho.com. <a href="Admin-signin.dc.html" class="ad-tlink" style="min-height:0;display:inline">Not you?</a></p>
+      </form>
+    </div>
+  </sc-if>
+
+  <!-- ============ Everything else sits in the shell: the nav, then one page. ============ -->
+  <sc-if value="{{shell}}" hint-placeholder-val="{{true}}">
+    <div class="ad-shell">
+      <nav class="ad-nav" aria-label="Admin">
+        <a href="Admin.dc.html" class="ad-navl {{nav.q}}">Queue <span class="ad-count">6</span></a>
+        <a href="Admin-plans.dc.html" class="ad-navl {{nav.p}}">Plans</a>
+        <a href="Admin-pieces.dc.html" class="ad-navl {{nav.pc}}">Pieces</a>
+      </nav>
+      <main class="ad-main">
+
+        <!-- ===== The queue: every by-hand step, soonest due first, each with who may take it and what happens if nobody does. ===== -->
+        <sc-if value="{{s.queue}}" hint-placeholder-val="{{true}}">
+          <header style="display:flex;flex-direction:column;gap:4px"><h1 class="ad-h1">Queue</h1><p class="ad-sub">Wednesday 2 December, 09:10 in Da Nang–Hoi An</p></header>
+          <div class="ad-sum">
+            <div class="ad-stat is-late"><b>1</b><span>Past due</span></div>
+            <div class="ad-stat"><b>2</b><span>Due in the next 48 hours</span></div>
+            <div class="ad-stat"><b>6</b><span>In all</span></div>
+          </div>
+          <div class="ad-card ad-q" role="table" aria-label="Queue items">
+            <div class="ad-qhead" role="row"><span class="ad-sh" role="columnheader">Item</span><span class="ad-sh" role="columnheader">About</span><span class="ad-sh" role="columnheader">Who can take it</span><span class="ad-sh" role="columnheader">Due</span><span class="ad-sh" role="columnheader">If nobody acts</span><span></span></div>
+            <a href="Admin-accuracy.dc.html" class="ad-qrow is-late" role="row">
+              <span class="ad-tag is-due">Accuracy report</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="ad-qt">Not as described: Mì Quảng Nia</span><span class="ad-qs">The fish market on the sand at Mân Thái, then mì Quảng · Saturday 28 November</span></span>
+              <span class="ad-qc">Owner</span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span class="ad-qc ad-late">Past due</span><span class="ad-qs">Was Tuesday 1 Dec, 10:12</span></span>
+              <span class="ad-qc">Nothing; it stays here</span>
+              §CHEV§
+            </a>
+            <a href="Admin.dc.html" class="ad-qrow" role="row">
+              <span class="ad-tag">Group approval</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="ad-qt">5 people for Bánh xèo at the end of the alley, then durian chè</span><span class="ad-qs">Wednesday 9 December · proposed at 08:00</span></span>
+              <span class="ad-qc">Owner</span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span class="ad-qc">Thursday 3 Dec, 08:00</span><span class="ad-qs">In 23 hours</span></span>
+              <span class="ad-qc">Invited as proposed</span>
+              §CHEV§
+            </a>
+            <a href="Admin-review.dc.html" class="ad-qrow" role="row">
+              <span class="ad-tag is-review">Plan review</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="ad-qt">Bánh xèo, then throw a cup on the wheel</span><span class="ad-qs">An edit · the judge flags it</span></span>
+              <span class="ad-qc">Owner</span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span class="ad-qc">Thursday 3 Dec, 16:20</span><span class="ad-qs">In 31 hours</span></span>
+              <span class="ad-qc">Stays unedited; the open version keeps running</span>
+              §CHEV§
+            </a>
+            <a href="Admin-piece.dc.html" class="ad-qrow" role="row">
+              <span class="ad-tag">Re-check due</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="ad-qt">Mì Quảng Nia: price and hours</span><span class="ad-qs">Food stop · in 2 plans</span></span>
+              <span class="ad-qc">Owner or an insider</span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span class="ad-qc">Sunday 6 Dec</span><span class="ad-qs">In 4 days</span></span>
+              <span class="ad-qc">The piece becomes doubted</span>
+              §CHEV§
+            </a>
+            <a href="Admin-piece.dc.html" class="ad-qrow" role="row">
+              <span class="ad-tag is-doubt">Doubted piece</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="ad-qt">Xí mà stall</span><span class="ad-qs">Food stop · holds 2 plans closed</span></span>
+              <span class="ad-qc">Owner or an insider</span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span class="ad-qc">Thursday 10 Dec</span><span class="ad-qs">In 8 days</span></span>
+              <span class="ad-qc">Retired</span>
+              §CHEV§
+            </a>
+            <a href="Admin-piece.dc.html" class="ad-qrow" role="row">
+              <span class="ad-tag">Re-check due</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="ad-qt">Da Nang Cathedral gate: the place</span><span class="ad-qs">Meeting point · in no open plan</span></span>
+              <span class="ad-qc">Owner or an insider</span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span class="ad-qc">Sunday 20 Dec</span><span class="ad-qs">In 18 days</span></span>
+              <span class="ad-qc">The piece becomes doubted</span>
+              §CHEV§
+            </a>
+          </div>
+          <p class="ad-small">The queue is the only place work is found; Plans and Pieces are for looking things up. Re-checks and vouching happen on a phone, in Making.</p>
+        </sc-if>
+
+        <!-- ===== Plan review: the plan as members will see it, what changed, then the code's checks, the judge, and the decision. ===== -->
+        <sc-if value="{{s.reviewBase}}" hint-placeholder-val="{{false}}">
+          <a href="Admin.dc.html" class="ad-back">§BACK§Queue</a>
+          <header style="display:flex;flex-direction:column;gap:8px;margin-top:-12px">
+            <span class="ad-tag is-review">Plan review · an edit</span>
+            <h1 class="ad-h1">Bánh xèo, then throw a cup on the wheel</h1>
+            <p class="ad-sub">Made by you · sent Monday 30 November, 16:20 · due Thursday 3 December, 16:20. If nobody acts, the edit waits and the open version keeps running.</p>
+          </header>
+          <div class="ad-two">
+            <div class="ad-col">
+              <section class="ad-card ad-pad" aria-labelledby="ad-ch">
+                <h2 id="ad-ch" class="ad-sh">What the edit changes</h2>
+                <ul class="ad-changes">
+                  <li><b>Added</b><span>A first stop: durian chè at Chè Liên, where the group meets</span></li>
+                  <li><b>Time</b><span><span class="ad-del">17:30–20:45</span> 17:15–20:45</span></li>
+                  <li><b>Cost</b><span><span class="ad-del">Up to 310,000₫</span> Up to 345,000₫ each</span></li>
+                  <li><b>Words</b><span>The description’s first sentence. Translated again into Vietnamese once approved</span></li>
+                </ul>
+              </section>
+              <div class="ad-seg" role="group" aria-label="Which version"><button type="button" aria-pressed="true">The edit</button><button type="button" aria-pressed="false">The open version</button></div>
+              <p class="ad-desc">Durian chè at the shop where you meet, dinner rolled at the table down an alley, then a walk up Hoàng Diệu to a pottery studio where everyone shapes a cup on the wheel.</p>
+              <section class="ad-card ad-pad" aria-labelledby="ad-rt">
+                <h2 id="ad-rt" class="ad-sh">The route</h2>
+                <div class="ad-route">
+                  <div class="ad-stop"><span class="ad-num is-meet" aria-hidden="true">§PINW§</span><span class="ad-st"><span class="ad-st-time">17:15</span><span class="ad-st-name">Chè Liên, 189 Hoàng Diệu</span><span class="ad-st-what">Meeting point. A signed shopfront; parking on the pavement, 5,000₫</span></span></div>
+                  <div class="ad-stop"><span class="ad-num" aria-hidden="true">1</span><span class="ad-st"><span class="ad-st-time">17:15 · 20 min</span><span class="ad-st-name">Chè Liên</span><span class="ad-st-what">Durian chè, at the counter where you meet · 25,000–35,000₫</span><span class="ad-new">New</span></span></div>
+                  <div class="ad-leg"><span class="ad-conn"></span><span class="ad-legt">Walk · 5 min, 350 m</span></div>
+                  <div class="ad-stop"><span class="ad-num" aria-hidden="true">2</span><span class="ad-st"><span class="ad-st-time">17:40 · 75 min</span><span class="ad-st-name">Bánh xèo Bà Dưỡng</span><span class="ad-st-what">K280/23 Hoàng Diệu. Bánh xèo and nem lụi rolled at the table · 50,000–60,000₫</span></span></div>
+                  <div class="ad-leg"><span class="ad-conn is-stretch"></span><span class="ad-legt">Walk · 20 min, 1.8 km, along the Hoàng Diệu stretch</span></div>
+                  <div class="ad-stop"><span class="ad-num" aria-hidden="true">3</span><span class="ad-st"><span class="ad-st-time">19:15 · 90 min</span><span class="ad-st-name">Gốm An Nhiên</span><span class="ad-st-what">84 Nguyễn Chí Thanh. Everyone shapes a cup on the wheel; the studio fires it · 150,000–250,000₫</span></span></div>
+                </div>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-ft">
+                <h2 id="ad-ft" class="ad-sh">The rest</h2>
+                <dl class="ad-facts">
+                  <dt>When</dt><dd>Tuesday to Saturday · evenings · all year</dd>
+                  <dt>Group</dt><dd>3 to 6</dd>
+                  <dt>Cost each</dt><dd>About 225,000–345,000₫, paid at each stop</dd>
+                  <dt>Bring</dt><dd>Clothes you don’t mind getting clay on</dd>
+                  <dt>Record</dt><dd>Ran 14 times · 4.7 on “send a friend”. An approved edit keeps it</dd>
+                </dl>
+              </section>
+            </div>
+            <aside class="ad-col">
+              <section class="ad-card ad-pad" aria-labelledby="ad-ac">
+                <div class="ad-verdict"><h2 id="ad-ac" class="ad-sh">Accuracy · checked by code</h2><span class="ad-tag is-open">All 5 pass</span></div>
+                <ul class="ad-checks">
+                  <li>§OK§<span>Every place exists and matches<small>4 places, each matched on Google by name and address</small></span></li>
+                  <li>§OK§<span>Open the whole time it’s used<small>Chè Liên opens 09:00–22:00, every day</small></span></li>
+                  <li>§OK§<span>Suits a group of 3 to 6<small>Gốm An Nhiên seats 6 at the wheels</small></span></li>
+                  <li>§OK§<span>Legs and meeting point<small>Longest walk 20 min, on a vouched stretch; a signed shopfront</small></span></li>
+                  <li>§OK§<span>Cost and what to bring<small>Stated, and within the pieces’ ranges</small></span></li>
+                </ul>
+                <p class="ad-small">Run Wednesday 2 December, 08:00. They run again when a round opens and at the 24-hour mark.</p>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-jd">
+                <div class="ad-verdict"><h2 id="ad-jd" class="ad-sh">The judge</h2><span class="ad-tag is-review">Flags it · 6 of 8</span></div>
+                <ul class="ad-checks">
+                  <li>§FLAG§<span>The activity comes before the meal<small>Now two food stops come before the wheel, where it used to be one.</small></span></li>
+                  <li>§FLAG§<span>Fits together<small>Chè then bánh xèo inside 90 minutes is a lot of eating before the activity, and the chè is where the group meets, so it is barely a stop.</small></span></li>
+                  <li>§OK§<span>Met: worth the trip, suits people who live here, local knowledge, things along the walk marked as options, a paid activity stated up front, the stranger’s test</span></li>
+                </ul>
+                <p class="ad-agree">You and the judge agreed on 24 of the last 30 plans in Da Nang–Hoi An. At 27, review narrows to the plans it flags.</p>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-dc">
+                <h2 id="ad-dc" class="ad-sh">Your decision</h2>
+                <div class="ad-acts">
+                  <a href="Admin.dc.html" class="is-button">Approve</a>
+                  <a href="Admin-sendback.dc.html" class="ad-out">Send back with a note</a>
+                </div>
+                <p class="ad-small">Approving runs the edit from the next round. People already signed up keep the version they signed up for.</p>
+              </section>
+            </aside>
+          </div>
+        </sc-if>
+
+        <!-- ===== An accuracy report: one attendee said a stop wasn't as described. Confirm makes the piece doubted and the plan rated poorly. ===== -->
+        <sc-if value="{{s.accuracy}}" hint-placeholder-val="{{false}}">
+          <a href="Admin.dc.html" class="ad-back">§BACK§Queue</a>
+          <header style="display:flex;flex-direction:column;gap:8px;margin-top:-12px">
+            <span class="ad-tag is-due">Accuracy report · past due</span>
+            <h1 class="ad-h1">Not as described: Mì Quảng Nia</h1>
+            <p class="ad-sub">The fish market on the sand at Mân Thái, then mì Quảng · the outing of Saturday 28 November. Due Tuesday 1 December, 10:12; nothing happens until someone decides.</p>
+          </header>
+          <div class="ad-two">
+            <div class="ad-col">
+              <section class="ad-card ad-pad" aria-labelledby="ad-gs">
+                <h2 id="ad-gs" class="ad-sh">What the group said</h2>
+                <p class="ad-desc">1 of the 5 who went said it wasn’t as described, and picked one stop: <b>Mì Quảng Nia</b>. The other 4 said it was.</p>
+                <div style="display:flex;flex-direction:column;gap:8px"><p class="ad-label">Would you send a friend on it?</p><div class="ad-q5"><span>4</span><span>4</span><span>5</span><span>4</span><span class="is-no">3</span></div><p class="ad-small">Median 4. The answers aren’t linked to people here.</p></div>
+                <p class="ad-small">One report makes this item. Had a second person on the outing said so, the piece would already be doubted.</p>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-pc">
+                <div class="ad-verdict"><h2 id="ad-pc" class="ad-sh">The piece: Mì Quảng Nia</h2><a href="Admin-piece.dc.html" class="ad-tlink">Open the piece</a></div>
+                <dl class="ad-facts">
+                  <dt>Kind</dt><dd>Food stop · Sơn Trà</dd>
+                  <dt>Place</dt><dd>57 Phùng Tá Chu · matches Google, not flagged closed</dd>
+                  <dt>Hours</dt><dd>06:00–10:00, mornings only</dd>
+                  <dt>Price</dt><dd>30,000–40,000₫</dd>
+                  <dt>Vouched</dt><dd>By you on 6 May 2026, from two local sources</dd>
+                  <dt>Re-check</dt><dd>Price and hours were due 6 November; it becomes doubted on 6 December</dd>
+                  <dt>Plans</dt><dd>The fish market on the sand at Mân Thái, then mì Quảng · The fish market at dawn, a sunrise paddle, then mì Quảng (both open)</dd>
+                </dl>
+              </section>
+            </div>
+            <aside class="ad-col">
+              <section class="ad-card ad-pad" aria-labelledby="ad-ad">
+                <h2 id="ad-ad" class="ad-sh">Your decision</h2>
+                <p class="ad-label">If you confirm it</p>
+                <ul class="ad-bul">
+                  <li><span>Mì Quảng Nia becomes doubted, and both its plans close until it’s re-checked or swapped.</span></li>
+                  <li><span>The plan is rated poorly: it stays closed until it’s changed. Rated poorly again after a change, it retires.</span></li>
+                  <li><span>It counts against the plan bar: under 5% of outings with an accuracy problem.</span></li>
+                </ul>
+                <div class="ad-acts">
+                  <a href="Admin.dc.html" class="is-button">Confirm: it wasn’t as described</a>
+                  <a href="Admin.dc.html" class="ad-out">Dismiss</a>
+                </div>
+                <p class="ad-small">Either way it goes in the staff log. Dismissing changes nothing for the plan or the piece.</p>
+              </section>
+            </aside>
+          </div>
+        </sc-if>
+
+        <!-- ===== Plans: a page for looking things up. ===== -->
+        <sc-if value="{{s.plans}}" hint-placeholder-val="{{false}}">
+          <header style="display:flex;flex-direction:column;gap:4px"><h1 class="ad-h1">Plans</h1><p class="ad-sub">Da Nang–Hoi An · 12 plans</p></header>
+          <div class="ad-pills" role="group" aria-label="State"><button type="button" class="ad-pill" aria-pressed="true">All 12</button><button type="button" class="ad-pill" aria-pressed="false">Open 6</button><button type="button" class="ad-pill" aria-pressed="false">In review 1</button><button type="button" class="ad-pill" aria-pressed="false">Closed 2</button><button type="button" class="ad-pill" aria-pressed="false">Retired 4</button></div>
+          <div class="ad-card ad-table" role="table" aria-label="Plans">
+            <div class="ad-trow is-head" role="row"><span class="ad-sh">Plan</span><span class="ad-sh">Area</span><span class="ad-sh">State</span><span class="ad-sh">Ran</span><span class="ad-sh">Send a friend</span><span></span></div>
+            <sc-for list="{{plans}}" as="p" hint-placeholder-count="12">
+              <a href="{{p.href}}" class="ad-trow" role="row"><span class="ad-tt">{{p.title}}</span><span>{{p.area}}</span><span><span class="ad-tag {{p.cls}}">{{p.state}}</span></span><span>{{p.ran}}</span><span>{{p.friend}}</span>§CHEV§</a>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <!-- ===== Pieces: a page for looking things up, filtered by kind and state. ===== -->
+        <sc-if value="{{s.pieces}}" hint-placeholder-val="{{false}}">
+          <header style="display:flex;flex-direction:column;gap:4px"><h1 class="ad-h1">Pieces</h1><p class="ad-sub">Da Nang–Hoi An · 46 vouched, 1 doubted, 6 retired</p></header>
+          <div style="display:flex;gap:24px;flex-wrap:wrap">
+            <div class="ad-pills" role="group" aria-label="Kind"><button type="button" class="ad-pill" aria-pressed="true">All kinds</button><button type="button" class="ad-pill" aria-pressed="false">Activities</button><button type="button" class="ad-pill" aria-pressed="false">Food stops</button><button type="button" class="ad-pill" aria-pressed="false">Meeting points</button><button type="button" class="ad-pill" aria-pressed="false">Stretches</button></div>
+            <div class="ad-pills" role="group" aria-label="State"><button type="button" class="ad-pill" aria-pressed="true">In use</button><button type="button" class="ad-pill" aria-pressed="false">Doubted</button><button type="button" class="ad-pill" aria-pressed="false">Retired</button></div>
+          </div>
+          <div class="ad-card ad-table" role="table" aria-label="Pieces">
+            <div class="ad-trow is-head ad-prow" role="row"><span class="ad-sh">Piece</span><span class="ad-sh">Kind</span><span class="ad-sh">Area</span><span class="ad-sh">State</span><span class="ad-sh">Next</span><span class="ad-sh">Plans</span><span></span></div>
+            <sc-for list="{{pieces}}" as="p" hint-placeholder-count="12">
+              <a href="{{p.href}}" class="ad-trow ad-prow" role="row"><span class="ad-tt">{{p.name}}</span><span>{{p.kind}}</span><span>{{p.area}}</span><span><span class="ad-tag {{p.cls}}">{{p.state}}</span></span><span>{{p.next}}</span><span>{{p.plans}}</span>§CHEV§</a>
+            </sc-for>
+          </div>
+          <p class="ad-small">Showing the 12 in use soonest due. Vouching and re-checks happen on a phone, in Making.</p>
+        </sc-if>
+
+        <!-- ===== A plan's page, with the owner-only acts: a like-for-like swap and withdrawing it. ===== -->
+        <sc-if value="{{s.planBase}}" hint-placeholder-val="{{false}}">
+          <a href="Admin-plans.dc.html" class="ad-back">§BACK§Plans</a>
+          <header style="display:flex;flex-direction:column;gap:8px;margin-top:-12px">
+            <span class="ad-tag is-doubt">Closed</span>
+            <h1 class="ad-h1">Black sesame chè in an alley, then over the bridge to Cẩm Nam</h1>
+            <p class="ad-sub">Made by you · Hội An · closed since Thursday 26 November, when Xí mà stall was doubted. 5 people are signed up for Thursday 3 December.</p>
+          </header>
+          <div class="ad-two">
+            <div class="ad-col">
+              <section class="ad-card ad-pad" aria-labelledby="ad-prt">
+                <h2 id="ad-prt" class="ad-sh">The route</h2>
+                <div class="ad-route">
+                  <div class="ad-stop"><span class="ad-num is-meet" aria-hidden="true">§PINW§</span><span class="ad-st"><span class="ad-st-time">17:00</span><span class="ad-st-name">The mouth of alley 45, Trần Hưng Đạo</span><span class="ad-st-what">Meeting point</span></span><a href="Admin-swap.dc.html" class="ad-tlink">Swap</a></div>
+                  <div class="ad-stop"><span class="ad-num is-bad" aria-hidden="true">1</span><span class="ad-st"><span class="ad-st-time">17:00 · 40 min</span><span class="ad-st-name">Xí mà stall</span><span class="ad-st-what">45/17 Trần Hưng Đạo. Warm black sesame sweet soup · 15,000–25,000₫</span><span class="ad-tag is-doubt" style="margin-top:4px">Doubted: two people found it shut</span></span><a href="Admin-swap.dc.html" class="ad-tlink">Swap</a></div>
+                  <div class="ad-leg"><span class="ad-conn is-stretch"></span><span class="ad-legt">Walk · 15 min, 1 km, along the Cẩm Nam bridge stretch</span></div>
+                  <div class="ad-stop"><span class="ad-num" aria-hidden="true">2</span><span class="ad-st"><span class="ad-st-time">17:50 · 70 min</span><span class="ad-st-name">Bánh đập Ni Bà Già</span><span class="ad-st-what">34 Nguyễn Tri Phương. Bánh đập, hến xào, and chè bắp in season · 40,000–80,000₫</span></span><a href="Admin-swap.dc.html" class="ad-tlink">Swap</a></div>
+                </div>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-pf">
+                <h2 id="ad-pf" class="ad-sh">The rest</h2>
+                <dl class="ad-facts">
+                  <dt>When</dt><dd>Thursday to Sunday · evenings · December to September</dd>
+                  <dt>Group</dt><dd>3 to 6</dd>
+                  <dt>Cost each</dt><dd>About 55,000–105,000₫</dd>
+                  <dt>Record</dt><dd>Ran 3 times · 5.0 on “send a friend” · last confirmed 26 November</dd>
+                </dl>
+              </section>
+            </div>
+            <aside class="ad-col">
+              <section class="ad-card ad-pad" aria-labelledby="ad-oo">
+                <h2 id="ad-oo" class="ad-sh">Owner only</h2>
+                <div style="display:flex;flex-direction:column;gap:6px"><p class="ad-label">Swap a piece like for like</p><p class="ad-small">A food stop, the meeting point or a stretch, for a vouched piece of the same kind that fits the slot. No review, and the plan keeps its record. Use Swap on the stop.</p></div>
+                <div style="display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)"><p class="ad-label">Withdraw the plan</p><p class="ad-small">Takes it down now, whatever its state.</p><a href="Admin-withdraw.dc.html" class="ad-out ad-danger">Withdraw…</a></div>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-lg">
+                <h2 id="ad-lg" class="ad-sh">Staff log</h2>
+                <ul class="ad-log">
+                  <li><span>26 Nov</span>Closed by rule: Xí mà stall doubted after two reports from that day’s outing</li>
+                  <li><span>14 Oct</span>Opened</li>
+                  <li><span>12 Oct</span>Approved by you. The judge passed it, 8 of 8</li>
+                  <li><span>11 Oct</span>Sent for review by you</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </sc-if>
+
+        <!-- ===== A piece's page: why it's doubted, the plans it holds, and retiring it. ===== -->
+        <sc-if value="{{s.pieceBase}}" hint-placeholder-val="{{false}}">
+          <a href="Admin-pieces.dc.html" class="ad-back">§BACK§Pieces</a>
+          <header style="display:flex;flex-direction:column;gap:8px;margin-top:-12px">
+            <span class="ad-tag is-doubt">Doubted piece</span>
+            <h1 class="ad-h1">Xí mà stall</h1>
+            <p class="ad-sub">Food stop · Hội An · vouched by you on 12 September 2026, from two local sources</p>
+          </header>
+          <div class="ad-two">
+            <div class="ad-col">
+              <div class="ad-warn">§WARN§<span>Two people on the outing of Thursday 26 November said it was shut at 17:00. It retires on Thursday 10 December unless someone re-checks it.</span></div>
+              <section class="ad-card ad-pad" aria-labelledby="ad-pfa">
+                <h2 id="ad-pfa" class="ad-sh">What’s recorded</h2>
+                <dl class="ad-facts">
+                  <dt>Place</dt><dd>45/17 Trần Hưng Đạo · matches Google, not flagged closed</dd>
+                  <dt>Hours</dt><dd>From mid-afternoon until it sells out</dd>
+                  <dt>Price</dt><dd>15,000–25,000₫</dd>
+                  <dt>Group</dt><dd>Low stools for 6 at the stall</dd>
+                  <dt>Sources</dt><dd>Ăn gì Hội An (a local food channel) · a Hội An food blog</dd>
+                  <dt>Re-check</dt><dd>Due 12 March 2027</dd>
+                </dl>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-pu">
+                <h2 id="ad-pu" class="ad-sh">Plans it holds closed</h2>
+                <a href="Admin-plan.dc.html" class="ad-trow" style="grid-template-columns:minmax(0,1fr) auto 20px;padding:8px 0;border-top:0"><span class="ad-tt">Black sesame chè in an alley, then over the bridge to Cẩm Nam</span><span class="ad-tag is-doubt">Closed</span>§CHEV§</a>
+                <a href="Admin-plan.dc.html" class="ad-trow" style="grid-template-columns:minmax(0,1fr) auto 20px;padding:8px 0"><span class="ad-tt">Make a lantern, black sesame chè, then over the bridge to Cẩm Nam</span><span class="ad-tag is-doubt">Closed · being edited</span>§CHEV§</a>
+              </section>
+            </div>
+            <aside class="ad-col">
+              <section class="ad-card ad-pad" aria-labelledby="ad-poo">
+                <h2 id="ad-poo" class="ad-sh">What can happen</h2>
+                <div style="display:flex;flex-direction:column;gap:6px"><p class="ad-label">Re-check it</p><p class="ad-small">Someone goes and looks, on a phone, in Making. Any insider in the city or you.</p></div>
+                <div style="display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)"><p class="ad-label">Retire it</p><p class="ad-small">When you already know it’s gone or no longer right.</p><a href="Admin-retire.dc.html" class="ad-out ad-danger">Retire…</a></div>
+              </section>
+              <section class="ad-card ad-pad" aria-labelledby="ad-plg">
+                <h2 id="ad-plg" class="ad-sh">Staff log</h2>
+                <ul class="ad-log">
+                  <li><span>26 Nov</span>Doubted by rule: two attendees of one outing said it was off</li>
+                  <li><span>12 Sep</span>Vouched by you from two sources; confirmed by the first group, 3 Oct</li>
+                </ul>
+              </section>
+            </aside>
+          </div>
+        </sc-if>
+
+      </main>
+    </div>
+  </sc-if>
+
+  <!-- ============ Dialogs, each over the page it came from: consequences first, then the act. ============ -->
+  <sc-if value="{{s.sendback}}" hint-placeholder-val="{{false}}">
+    <div class="ad-scrim"></div>
+    <form class="ad-dialog" role="dialog" aria-labelledby="ad-sbh" action="Admin.dc.html">
+      <h2 id="ad-sbh" class="ad-h2">Send it back</h2>
+      <ul class="ad-bul">
+        <li><span>The maker sees your note on the plan, in Making.</span></li>
+        <li><span>The open version keeps running; the edit waits for them.</span></li>
+      </ul>
+      <label class="ad-label" for="ad-sbn">Your note</label>
+      <textarea id="ad-sbn" class="ad-note" style="margin-top:-10px">Put the chè after the wheel, as dessert. The activity should come before the meal, and a stop at the meeting point isn’t much of a stop.</textarea>
+      <div class="ad-row-btns"><a href="Admin-review.dc.html" class="ad-out">Cancel</a><a href="Admin.dc.html" class="is-button">Send back</a></div>
+    </form>
+  </sc-if>
+
+  <sc-if value="{{s.swap}}" hint-placeholder-val="{{false}}">
+    <div class="ad-scrim"></div>
+    <form class="ad-dialog is-wide" role="dialog" aria-labelledby="ad-swh" action="Admin-plan.dc.html">
+      <h2 id="ad-swh" class="ad-h2">Swap Xí mà stall</h2>
+      <p class="ad-sub" style="margin-top:-8px">Vouched food stops that fit its slot: a few minutes’ walk from it, open Thursday to Sunday 17:00–17:40, and a similar cost.</p>
+      <div class="ad-opts" role="radiogroup" aria-label="Replacement">
+        <label class="ad-opt is-on"><input type="radio" name="ad-sw" checked="true"><span><span class="ad-opt-t">Chè Mót</span><br><span class="ad-opt-s">Chè and lemongrass tea · 4 min walk from the stall · 10:00–22:00 · 15,000–30,000₫ · in 0 plans</span></span></label>
+        <label class="ad-opt"><input type="radio" name="ad-sw"><span><span class="ad-opt-t">Chè stall at the market’s east gate</span><br><span class="ad-opt-s">Chè bắp and chè đậu · 6 min walk · 14:00–20:00 · 15,000–25,000₫ · in 1 plan</span></span></label>
+        <label class="ad-opt is-off"><input type="radio" name="ad-sw" disabled="true"><span><span class="ad-opt-t">Bánh flan cart, Bạch Đằng</span><br><span class="ad-opt-s">Doesn’t fit: closes at 16:30</span></span></label>
+      </div>
+      <p class="ad-label">When you swap</p>
+      <ul class="ad-bul">
+        <li><span>The 5 people signed up for Thursday 3 December are told, in the app and by email.</span></li>
+        <li><span>The plan reopens if its five checks pass, and keeps its record.</span></li>
+      </ul>
+      <div class="ad-warn">§WARN§<span>The title and description name black sesame chè. Correct them after the swap; that edit goes to review, and the swap stands meanwhile.</span></div>
+      <div class="ad-row-btns"><a href="Admin-plan.dc.html" class="ad-out">Cancel</a><a href="Admin-plan.dc.html" class="is-button">Swap in Chè Mót</a></div>
+    </form>
+  </sc-if>
+
+  <sc-if value="{{s.withdraw}}" hint-placeholder-val="{{false}}">
+    <div class="ad-scrim"></div>
+    <form class="ad-dialog" role="dialog" aria-labelledby="ad-wdh" action="Admin-plan.dc.html">
+      <h2 id="ad-wdh" class="ad-h2">Withdraw this plan?</h2>
+      <ul class="ad-bul">
+        <li><span>It comes down now and opens no new round until it’s edited and approved again.</span></li>
+        <li><span>The 5 people signed up for Thursday 3 December are told, and keep their place at the front for their next signup.</span></li>
+        <li><span>Its maker is told, with your reason.</span></li>
+      </ul>
+      <label class="ad-label" for="ad-wdn">Why</label>
+      <textarea id="ad-wdn" class="ad-note" style="margin-top:-10px" placeholder="Goes in the staff log and to the maker"></textarea>
+      <div class="ad-row-btns"><a href="Admin-plan.dc.html" class="ad-out">Cancel</a><a href="Admin-plans.dc.html" class="ad-fill-danger">Withdraw</a></div>
+    </form>
+  </sc-if>
+
+  <sc-if value="{{s.retire}}" hint-placeholder-val="{{false}}">
+    <div class="ad-scrim"></div>
+    <form class="ad-dialog" role="dialog" aria-labelledby="ad-reh" action="Admin-piece.dc.html">
+      <h2 id="ad-reh" class="ad-h2">Retire Xí mà stall?</h2>
+      <ul class="ad-bul">
+        <li><span>It can’t go in a plan again. It stays on record with your reason, so the same lead isn’t vouched again blind.</span></li>
+        <li><span>Its 2 plans stay closed until it’s swapped out or they’re edited. Their maker is told.</span></li>
+      </ul>
+      <div class="ad-opts" role="radiogroup" aria-label="Why">
+        <label class="ad-opt is-on"><input type="radio" name="ad-re" checked="true"><span class="ad-opt-t">It’s closed for good</span></label>
+        <label class="ad-opt"><input type="radio" name="ad-re"><span class="ad-opt-t">It’s no longer good</span></label>
+        <label class="ad-opt"><input type="radio" name="ad-re"><span class="ad-opt-t">It no longer suits a group</span></label>
+      </div>
+      <label class="ad-label" for="ad-ren">A line about why</label>
+      <input id="ad-ren" class="ad-input" style="margin-top:-10px" value="A neighbour says the stall moved away in November.">
+      <div class="ad-row-btns"><a href="Admin-piece.dc.html" class="ad-out">Cancel</a><a href="Admin-piece.dc.html" class="ad-fill-danger">Retire</a></div>
+    </form>
+  </sc-if>
+</div>

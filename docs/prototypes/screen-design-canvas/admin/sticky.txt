@@ -1,0 +1,15 @@
+Drawn by the ticket "The admin".
+
+At 1280, Wednesday 2 December 2026 in Da Nang–Hoi An, signed in as the owner. Every count, date, score and log line is a sample, not data; the Bánh xèo edit (durian chè as a first stop) is invented to give the judge something to flag.
+
+Sign in: email code, then the authenticator. Set up once, forced at the first admin sign-in; asked again after 12 hours.
+
+Queue: the only place work is found, soonest due first. Each item says who may take it, when it's due, and what happens if nobody acts. Group approval is a row only.
+
+Plan review: what the edit changes, the plan as members see it, the five accuracy checks (code), the judge's 8-item verdict with reasons, the agreement count, Approve or Send back with a note.
+
+Owner-only acts: a like-for-like swap from a plan's stop, withdrawing a plan, retiring a piece. Each dialog says what happens before the button.
+
+Plans and Pieces: lists for looking things up, each opening a page.
+
+Signed off 15 December 2026. The owner reviews their own plans. Withdrawing takes a plan down until it's edited and approved again; people signed up are told and get the priority of people left waiting. A swap that leaves the title or description naming the old piece stands; the wording fix goes to review.
