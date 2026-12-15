@@ -28,7 +28,7 @@ Draft, in review, open, closed or retired.
 ## What a maker sets
 
 - **Content:** title, description, the stops and their order, time at each, the legs between them, notes, what to bring.
-- **Conditions:** the days of the week, parts of the day and months it runs in, and a group size within 3 to 6. A plan's cost is the sum of its pieces' costs, and it can run only when all its pieces are open; a maker can narrow these and never widen them ([Pieces](pieces.md)).
+- **Conditions:** the days of the week, parts of the day and months it runs in (each part of the day with its own meeting time, which the stops' times follow), and a group size within 3 to 6. A plan's cost is the sum of its pieces' costs, and it can run only when all its pieces are open; a maker can narrow these and never widen them ([Pieces](pieces.md)).
 - **Never:** the date, the people, the languages, the fee, or whether they attend.
 
 Everything that must be true on the day (times, price, address, meeting point, each leg's mode and minutes) is a field, not prose. The maker writes the prose in any one of the city's languages ([Languages](languages.md)).
