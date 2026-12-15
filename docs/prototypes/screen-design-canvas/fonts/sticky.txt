@@ -1,0 +1,7 @@
+Drawn by the ticket "Fonts for every language".
+
+Top row: every candidate body face on the same lines (English naming Vietnamese places, Vietnamese body, small, tiny, stacked marks, the gold button) under Dela Gothic One, light and dark; then names and chat in other scripts, which come from the device.
+
+Below, one row per candidate: the plans list (English, Vietnamese, Vietnamese dark), "You're signed up" and "Send a friend?" in Vietnamese, each the signed-off board with only the body face swapped.
+
+Sizes are one weight subset to Latin and Vietnamese, measured from the Google Fonts files. All faces are under the SIL Open Font License 1.1.
