@@ -36,7 +36,12 @@ The **activity types** are Make, Move, Play, Walk, Learn and Watch.
 
 ## You
 
-The profile, join links, the city and display language, the "only women and non-binary people" setting, the one nudge switch and the room mutes, "Suggest a place or an activity", "Contact Issho", the code of conduct and "delete my account".
+One list, in this order: the profile; join links; the "only women and non-binary people" setting (shown only to someone eligible); the one nudge switch and the room mutes; the city and display language; "Suggest a place or an activity", "Contact Issho" and the code of conduct; then "Sign out" and "delete my account".
+
+- The profile's fields open the first run's questions, each with "Save". The date of birth is shown but can't be changed.
+- The room mutes list only rooms that can still send messages.
+- City, display language and "delete my account" open as sheets; deleting states what goes and what stays before the one button.
+- A waitlisted person's You has only the city and display language, "Suggest a place or an activity", "Contact Issho", the code of conduct, "Sign out" and "delete my account".
 
 ## Making
 
