@@ -44,7 +44,7 @@ The five checks run in code **when the plan opens** and **again at the 24-hour m
 
 Feedback asks each attendee two plan questions, separate from the people questions ([Outings](outings.md)):
 
-- **Was it as described?** Yes, or no plus which stop was off.
+- **Was it as described?** Yes, or no plus which stops were off (one or more).
 - **Would you send a friend on this plan?** 1 to 5.
 
 A plan is **rated poorly** when one accuracy report is confirmed by the owner, or the group's median on "send a friend" is 3 or lower with at least 2 answers. Feedback has no group rating.

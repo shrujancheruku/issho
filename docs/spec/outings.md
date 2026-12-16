@@ -95,7 +95,7 @@ Open from the plan's stated end for 7 days, to people who were going at the star
 
 1. **Did you go?** A "no" asks why and ends there.
 2. **Who else was there?** Everyone who was going, ticked by default.
-3. **Was it as described?** A "no" asks which stop, with an optional note.
+3. **Was it as described?** A "no" asks which stops were off (one or more), with an optional note.
 4. **Would you send a friend on this plan?** 1 to 5.
 5. **Who would you meet again?** Each answer is a pick.
 6. **Anyone you'd rather not be grouped with?** Folded away. Each answer is a "rather not", and makes the pair kept apart.
