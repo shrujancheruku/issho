@@ -18,8 +18,7 @@ From [Running Issho](https://github.com/shrujancheruku/issho/issues/557), amende
 
 ## Staff among members
 
-- The owner goes on Pilot outings as an ordinary member, through the same matching, shown to the group with a "runs Issho" marker.
-- A moderator who goes on outings carries the same marker. Readers and insiders carry none.
+- The owner goes on Pilot outings as an ordinary member, through the same matching. The group sees no marker for staff: the owner, moderators, readers and insiders look like any other member.
 - In the Pilot a report about the owner goes by email to one named outside person the owner picks.
 - The owner's own outings stay out of the scorecard's plan bar.
 
