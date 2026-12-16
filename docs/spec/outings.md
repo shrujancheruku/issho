@@ -57,7 +57,7 @@ A **seat** is one person's place in one outing. It holds their stage, or how the
 | On the day | Who has checked in |
 | After | The same first names, for feedback and reports |
 
-Beside a first name the viewer may also see a private "you met at ⟨plan⟩, ⟨month⟩" marker ([People](people.md)) and a "runs Issho" marker ([Running Issho](running-issho.md)).
+Beside a first name the viewer may also see a private "you met at ⟨plan⟩, ⟨month⟩" marker ([People](people.md)). It is the only marker: staff carry none ([Running Issho](running-issho.md)).
 
 ## When an outing doesn't happen as set
 
