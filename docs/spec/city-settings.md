@@ -51,7 +51,7 @@ The lead search's cadence is not a city setting ([Leads](leads.md)).
 
 ## The person against the city
 
-- **Times:** the city's clock; when the person's device is in another time zone, their own time is shown beside it.
+- **Times:** the city's clock. When the person's device is in another time zone, each time carries the zone's abbreviation and their own time follows in brackets, with the day when it differs: "19:00 ICT (12:00 WET)". At home, times carry no zone.
 - **Money:** the city's currency.
 - **Language:** the person's display language.
 - **Distances and clock format:** the person's device.

@@ -55,7 +55,8 @@ From [Languages](https://github.com/shrujancheruku/issho/issues/556), with the r
 ## Before an account
 
 - A visitor with no account gets their browser's or device's language if it is on the list, English otherwise, with a visible switch.
-- Waitlist and sign-in emails come in the language the person was reading when they joined.
+- Waitlist emails come in the language the person was reading when they joined.
+- The sign-in email is the exception: it says its few lines in every display language. It can be the first thing Issho sends an address, before Issho knows who is asking or what they read.
 - That language becomes the account's display language, changed in settings and never asked.
 
 ## A city's languages
