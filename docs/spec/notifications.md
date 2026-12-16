@@ -43,7 +43,7 @@ One notification per room, updated in place. It sounds for the first message, th
 ## Language, dates and wording
 
 - A message arrives in the person's one **display language**.
-- The body carries the **date and time on the city's clock** ("Sat 28 Nov, 15:00"), with the person's own time added only when their time zone differs.
+- The body carries the **date and time on the city's clock** ("Sat 28 Nov, 15:00"), with the person's own time added in brackets only when their time zone differs ("Sat 28 Nov, 15:00 ICT (08:00 WET)"; see [the city settings](city-settings.md#the-person-against-the-city)).
 - The title is the plan's title or the crew's name. The body states what happened, the date and time, and the one thing to do.
 - No guilt, no pressure, no exclamation marks, no emoji.
 - Other people appear by first name only, and never in a message about conduct.

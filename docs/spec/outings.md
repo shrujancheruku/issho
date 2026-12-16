@@ -39,7 +39,7 @@ A **seat** is one person's place in one outing. It holds their stage, or how the
 - **The meeting point is public on the plan.** Only the date, the time and the group are private.
 - The **24-hour mark** is the end of free cancelling, the second accuracy check, and the last moment a seat can be filled.
 - **Cancelling** stays possible until the start. Inside the last 24 hours it is a **late cancel**; after the start, not coming is a **no-show**. Once checked in there is no cancel. The cancel button states the cost before the tap.
-- **What the person sees**: the date and time on the city's clock (with the device's time beside it when different), the languages the group shares, the stops with their legs, the price, what to bring, the first names of the others going, and any change at the top ([The app's shape](app-shape.md)). It works offline on the day from its last copy; check-in needs a connection.
+- **What the person sees**: the date and time on the city's clock (with the device's time in brackets when different, as [the city settings](city-settings.md#the-person-against-the-city) say), the languages the group shares, the stops with their legs, the price, what to bring, the first names of the others going, and any change at the top ([The app's shape](app-shape.md)). It works offline on the day from its last copy. A check-in tapped offline is saved with the time of the tap and sent when there is signal; it counts if the tap fell inside the check-in window. Cancelling needs a connection.
 - **Sharing.** Only the plan can be shared, never an outing. There are no photos of an outing.
 
 ## On the day
