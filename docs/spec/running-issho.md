@@ -13,8 +13,8 @@ From [Running Issho](https://github.com/shrujancheruku/issho/issues/557), amende
 - Only the owner grants and removes roles; removal takes effect at once.
 - The admin needs a second sign-in step beyond the email code ([Technical operations](operations.md#the-second-sign-in-step)).
 - Staff can never see the app as another member.
-- **The staff log.** Every staff act is kept with who, when and what, including every opening of a person's view. A written reason is required for moderation decisions, group edits, waivers and switching a review back on. It is kept 24 months and read only by the owner ([Privacy](privacy.md)).
-- A staff member never takes an item about themselves or about an outing they were on.
+- **The staff log.** Every staff act is kept with who, when and what, including every opening of a person's view. A written reason is required for moderation decisions, group edits, waivers, withdrawing a plan, retiring a piece and switching a review back on. It is kept 24 months and read only by the owner ([Privacy](privacy.md)).
+- A staff member never takes an item about themselves or about an outing they were on. The exception is plan review: the owner reviews their own plans, since in the Pilot the owner makes them all.
 
 ## Staff among members
 
@@ -36,6 +36,7 @@ From [Running Issho](https://github.com/shrujancheruku/issho/issues/557), amende
 - **One plan editor**, in the member app, used by the owner and insiders alike.
 - The admin reviews a plan: the judge's score and reasons, the five accuracy checks, approve or send back with a note.
 - The admin holds the owner-only acts: a like-for-like swap, retiring a piece, withdrawing a plan.
+- The admin's pages for looking things up are Plans and Pieces: lists filtered by state (and, for pieces, by piece type), each opening a page with its staff log.
 - In the admin a moderator sees a model translation beside the original for any report, message or feedback, marked as machine-translated.
 
 ## The queue

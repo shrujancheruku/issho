@@ -42,6 +42,8 @@ An insider's plan shows their first name and a line about them. Issho's own plan
 - The maker edits their own plan between rounds. Every edit re-runs the accuracy checks; a change to the stops or their order goes back through review, and the prose is translated again. An edited plan awaiting review keeps running unedited.
 - While people are signed up or going, only accuracy fixes (a like-for-like swap), and those people are told.
 - Issho can edit or withdraw any plan, and tells the maker.
+  - **Withdrawing** takes the plan down at once, whatever its state; it opens no new round until it is edited and approved again. People signed up or going are told and get the priority of people left waiting. A reason is required and goes to the maker.
+  - A like-for-like swap that leaves the title or description naming the old piece stands at once; the wording fix is an edit that goes through review, and the swapped plan runs meanwhile.
 - The record survives small changes. Replacing the activity, or most of the stops, makes a new plan with no record.
 
 ## A plan that goes stale
