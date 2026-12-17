@@ -100,6 +100,7 @@ To people going.
 | Appeal answered; join links taken away | Email |
 | Report received; report closed | Push |
 | A plan the person signed up to was withdrawn | Push |
+| A plan the person pressed "tell me" on opens again ([Matching](matching.md#how-many-plans-are-open)) | Push |
 
 A late cancel gets no message: the cancel button states the cost before the tap.
 

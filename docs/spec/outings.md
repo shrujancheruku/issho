@@ -21,7 +21,7 @@ A **seat** is one person's place in one outing. It holds their stage, or how the
 
 ## Invited
 
-- An invitation is open for a **fixed 48 hours**, counted from delivery, so quiet hours never eat into it ([Notifications](notifications.md)).
+- An invitation is open for a **fixed 48 hours**, counted from delivery, so quiet hours never eat into it ([Notifications](notifications.md)). Until notifications are built, it counts from when the invitation was stored.
 - A yes before the outing is set makes the seat **accepted**. The outing is set as soon as 3 say yes, which makes every accepted seat going. With fewer than 3 yeses at 48 hours it is not set, and the accepted seats count as left waiting.
 - A no can be changed to a yes inside the 48 hours while a seat is free.
 - The person sees how many said yes, never who, and the languages the group shares.
@@ -39,7 +39,7 @@ A **seat** is one person's place in one outing. It holds their stage, or how the
 - **The meeting point is public on the plan.** Only the date, the time and the group are private.
 - The **24-hour mark** is the end of free cancelling, the second accuracy check, and the last moment a seat can be filled.
 - **Cancelling** stays possible until the start. Inside the last 24 hours it is a **late cancel**; after the start, not coming is a **no-show**. Once checked in there is no cancel. The cancel button states the cost before the tap.
-- **What the person sees**: the date and time on the city's clock (with the device's time in brackets when different, as [the city settings](city-settings.md#the-person-against-the-city) say), the languages the group shares, the stops with their legs, the price, what to bring, the first names of the others going, and any change at the top ([The app's shape](app-shape.md)). It works offline on the day from its last copy. A check-in tapped offline is saved with the time of the tap and sent when there is signal; it counts if the tap fell inside the check-in window. Cancelling needs a connection.
+- **What the person sees**: the date and time on the city's clock (with the device's time in brackets when different, as [the city settings](city-settings.md#the-person-against-the-city) say), the languages the group shares, the stops with their legs, the price, what to bring, the first names of the others going, and any change at the top ([The app's shape](app-shape.md)). It works offline on the day from its last copy. A check-in tapped offline is saved with the time of the tap and sent when there is signal; it counts if the tap fell inside the check-in window, and it may be sent until feedback closes. Cancelling needs a connection.
 - **Sharing.** Only the plan can be shared, never an outing. There are no photos of an outing.
 
 ## On the day
@@ -64,7 +64,7 @@ Beside a first name the viewer may also see a private "you met at ⟨plan⟩, �
 - **Too few.** A set outing goes ahead with 2. It is cancelled the moment only 1 person is going, at any point before the start; that person is told at once and gets the priority of people left waiting. If the others simply don't turn up, the one who came is told "we're sorry", gets the same priority, and the others are no-shows.
 - **The forecast fails.** A forecast is looked up for a plan that needs dry weather, from the Pilot on. The check is strict while cancelling is cheap, and the bar rises once the outing is set.
   - **Before the outing is set:** a date with rain forecast for the plan's hours is not offered. If the forecast turns to rain while the invitations are out, the outing is not set, and those who said yes count as left waiting.
-  - **Once it is set:** rain in the forecast no longer cancels by rule. The check at the 24-hour mark makes a weather decision for the owner or an insider, due 6 hours before the start: move the day (under the change rules below), cancel, or let it run. With no act the outing goes ahead.
+  - **Once it is set:** rain in the forecast no longer cancels by rule. The check at the 24-hour mark makes a weather decision for the owner or an insider, made from the outing's page in Making and due 6 hours before the start: move the day (under the change rules below), cancel, or let it run. With no act the outing goes ahead.
   - **Severe weather:** a severe-weather warning (a storm, a flood) for the outing's hours cancels a set outing by rule, with no person involved.
   - There is no wet-weather substitute: a different activity is a cancellation. A cancellation gives left-waiting priority and costs nobody reliability.
 - **Removed before the start.** A person suspended before the start is taken out as if they had cancelled, and so is the reported or not-wanted person when two people going become kept apart. The group is told only that it is one smaller. It costs the others nothing.
@@ -74,7 +74,7 @@ Beside a first name the viewer may also see a private "you met at ⟨plan⟩, �
 A workshop is rescheduled, a restaurant opens late. The principle: nobody arrives at a place or time that was true yesterday.
 
 - **What may change**, and only for a cause outside Issho's control: a place (the like-for-like swap in [Pieces](pieces.md#losing-standing)), a time within the same day, or the day. Anything larger, such as a different activity, is a cancellation. A change that makes a plan better, not truer, waits for the next round.
-- **Who:** the owner or any insider of the city, with a reason the group sees, and no review beforehand. The plan's maker is told. Every change is recorded on the outing; a plan changed on two outings running has the piece that caused it sent for a re-check.
+- **Who:** the owner or any insider of the city, from the outing's page in Making, with a reason the group sees, and no review beforehand. The plan's maker is told. Every change is recorded on the outing; a plan changed on two outings running has the piece that caused it sent for a re-check.
 - **The people going:**
   - A swapped place, or a time moved by an hour or less: they stay going, and leaving is free even inside the last 24 hours.
   - A time moved by more than an hour, or a new day: everyone is asked **"still going?"** and nobody is counted in until they say yes. They have 24 hours from the notice, shortened so it always ends at least 3 hours before the earlier of the old and new start. The outing is set again as soon as 3 say yes; fewer than 3 at the deadline cancels it. No answer frees the seat without penalty.
@@ -91,7 +91,7 @@ A workshop is rescheduled, a restaurant opens late. The principle: nobody arrive
 
 ## Feedback
 
-Open from the plan's stated end for 7 days, to people who were going at the start. Answers can be changed until it closes.
+Open from the plan's stated end for 7 days, to people who were going at the start. It closes at midnight starting the city day after the plan's end plus 7 days, on the outing's stored clock. Answers can be changed until it closes.
 
 1. **Did you go?** A "no" asks why and ends there.
 2. **Who else was there?** Everyone who was going, ticked by default.

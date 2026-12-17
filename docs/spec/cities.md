@@ -21,7 +21,7 @@ From [Cities](https://github.com/shrujancheruku/issho/issues/555), with [What va
 
 ## A city's states
 
-- **Planned:** the owner has announced it. It is listed, takes a waitlist, and its plans show as they are made. Only a planned city's waitlist counts toward the 150 residents below.
+- **Planned:** the owner has announced it. It is listed, takes a waitlist, and its plans show as they are made, without signup; rounds open only in an open city. Only a planned city's waitlist counts toward the 150 residents below.
 - **Open:** admitting people. Its stage of launch is its own ([The stages of launch](launch.md)).
 - **Closed.**
 - At most one city is planned at a time. The rule once there are two cities is decided after the second opens.

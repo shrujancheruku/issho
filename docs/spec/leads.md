@@ -53,6 +53,7 @@ Never the source's text, photos, ratings or reviewers' names, and nothing from G
   - **Take** it ("I'll visit"), so two people don't go.
   - **Dismiss** it with a reason.
   - **Vouch**, which makes it a piece.
+- There is no form for adding a lead. A place enters as a suggestion, which staff may make too, or is vouched directly.
 - Leads are not items in the queue: nobody is waiting on one and there is no default to apply. The 08:00 digest says how many new leads arrived, once per run.
 
 ## Beside suggestions

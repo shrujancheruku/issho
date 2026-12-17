@@ -26,7 +26,7 @@ Three, with no staging.
 |---|---|---|
 | Local | The Supabase CLI stack with fixtures | By hand |
 | Dev | The `issho-dev` Supabase project and a second Kamal destination on its own `e2-micro` in the same region | On every merge to main |
-| Production | The above | Only by a release |
+| Production | The above | By a release, or by the owner's manual run from `main` before `2.0.0` |
 
 - Dev is used by preview builds and the paid readers. It never holds real people.
 - Dev has its own VM so a dev fault can never take memory from production. It can be stopped by hand in quiet weeks.
@@ -70,7 +70,7 @@ The urgent alerts in [Running Issho](running-issho.md#alerts) arrive through the
 ## Cost
 
 - One Google Cloud budget of US$150 a month, alerting at 50%, 90% and 100%.
-- A daily quota cap on each paid API (Places, Routes, Vertex, Translation), so a bug stops instead of billing.
+- A daily quota cap on each paid API (Places, Routes, Maps Static, Vertex, Translation), so a bug stops instead of billing. A cap is Google's own daily quota plus Issho's daily counter in Postgres, which fails closed. Translation's is first applied in milestone 7, where Cloud Translation is first called.
 - Supabase's spend cap is on. Sentry, Resend and Expo are on free or fixed plans.
 
 ## Releases
@@ -78,6 +78,7 @@ The urgent alerts in [Running Issho](running-issho.md#alerts) arrive through the
 - One version number for everything, kept by release-please. The owner merging the release PR is the release.
 - **Server side:** the release deploys the API, the worker, the web and the admin to production, with migrations first.
 - **The app:** the release publishes an over-the-air update. A store build is submitted through EAS only when native code changed.
+- **The owner's internal build:** from milestone 3 the owner has an EAS internal build, the `owner` profile, pointed at production. It is updated by EAS Update on an `owner` channel, published by the manual production deploy. A new build is made only when native code changes.
 - **Compatibility:** migrations and the API stay compatible with the previous app release, checked by `buf breaking` in CI.
 - **The minimum-version gate:** a build older than the minimum shows "update Issho" and nothing else.
 

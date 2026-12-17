@@ -2,6 +2,8 @@
 
 From [Safety](https://github.com/shrujancheruku/issho/issues/553), amended by [Privacy and legal obligations in the product](https://github.com/shrujancheruku/issho/issues/559), with [Running Issho](https://github.com/shrujancheruku/issho/issues/557).
 
+It is built in two parts ([Build order](build-order.md#the-milestones)): kept apart, late cancels and pauses in milestone 4; reports, removals and appeals in milestone 6.
+
 ## Reports
 
 - A person can report anyone they shared a set outing, a crew or a room with, including someone who cancelled after the room opened.
