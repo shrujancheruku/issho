@@ -59,7 +59,7 @@ The lead search's cadence is not a city setting ([Leads](leads.md)).
 ## What a city is, and who changes it
 
 - A **city** is its settings, areas, calendar, lead sources, leads list, pieces and plans.
-- Settings and areas: the owner only, each change recorded with who and why. Calendar and lead sources: the owner and the city's insiders. Pieces and plans: as decided in [Pieces](pieces.md) and [Plans](plans.md).
+- Settings and areas: the owner only, each change recorded with who and why. Until milestone 7's admin page, the owner loads them from a reviewed data file, and sets calendar entries through an admin RPC ([Build order](build-order.md#the-milestones)). Calendar and lead sources: the owner and the city's insiders. Pieces and plans: as decided in [Pieces](pieces.md) and [Plans](plans.md).
 - Settings apply to the whole city; only calendar entries and pieces can speak for part of it. A plan and a piece belong to exactly one city. Two places needing different settings is the sign they are two cities.
 - A changed setting applies from each plan's next round; signups already made keep the meaning they had. A new **closed** date applies at once: an outing set on it is cancelled, and its people get the priority of people left waiting.
 

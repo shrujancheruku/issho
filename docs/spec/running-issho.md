@@ -57,14 +57,15 @@ Every item has a written default at its due time, so the loop never waits on a p
 | Doubted piece | 14 days | Retired |
 | Re-check due | 30 days after the 6 or 12 months | The piece becomes doubted |
 | Weather decision (a set outing with rain forecast) | 6 hours before the start | The outing goes ahead; a severe-weather warning cancels by rule |
+| Failed check (a set outing failing the check at the 24-hour mark) | 6 hours before the start | Cancelled, with left-waiting priority |
 | Wave admission (soft launch) | Weekly, Monday | No wave |
 | A suspended insider's plans | With the suspension | Stay closed |
 
-Leads are not queue items ([Leads](leads.md)).
+Leads are not queue items ([Leads](leads.md)). The weather decision and the failed check are acted on from the outing's page in Making and sit in Making's to-do; the admin shows them read-only.
 
 ### Accuracy reports
 
-One attendee answering "not as described" makes an item; the owner confirms (the piece becomes doubted) or dismisses. Two attendees of the same outing saying it doubts the piece at once, with no person involved.
+One attendee answering "not as described" makes an item; the owner confirms (the piece becomes doubted) or dismisses, in the admin's queue. Two attendees of the same outing saying it doubts the piece at once, with no person involved.
 
 ### When the approvals fall away
 

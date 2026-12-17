@@ -63,7 +63,7 @@ The journeys run in a browser, so a feature can work on the web and be broken on
 - A ticket that changes a screen shows it on the iOS simulator and the Android emulator, on a local development build.
 - The owner's walk at the end of a milestone runs the same script on the web, one simulator and one emulator.
 
-Local builds are enough. Nothing goes to EAS or a store before the release milestone, and the device checklist on real phones stays before each release.
+Local builds are enough. Nothing goes to EAS or a store before the release milestone except the owner's internal build ([Build order](build-order.md#the-milestones)), and the device checklist on real phones stays before each release.
 
 ### Model output
 

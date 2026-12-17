@@ -47,13 +47,14 @@ One list, in this order: the profile; join links; the "only women and non-binary
 
 The one plan editor, vouching, re-checks due and doubted pieces, the maker's plans and pieces, and the city's leads list, where the owner and insiders take, dismiss or vouch a lead and run the lead search by hand.
 
-- **The tab** is a fourth tab for the owner and insiders, in this order: to do (doubted pieces and re-checks due), their plans with each one's state, their pieces, and the city's leads.
+- **The tab** is a fourth tab for the owner and insiders, in this order: to do (doubted pieces, re-checks due, weather decisions and failed checks), their plans with each one's state, their pieces, and the city's leads.
 - **The editor** shows the route as a meeting point, then legs and stops in order. Stops are dragged to reorder, and each leg opens a sheet for its mode, its minutes and whether it runs along a vouched stretch. A leg that fails a check is flagged where it is. The editor saves as you go; on a plan that has opened, members see no change until it is approved again, and changing the stops sends it back to review. The cost is the pieces' costs added up and is changed only by re-checking a piece.
 - **When and who:** the maker turns on every part of the day the plan works in, and each part has its own meeting time that the stops' times follow. Parts that the pieces' hours rule out are greyed out.
 - **Sending for review** shows the five accuracy checks before it is sent.
 - **Vouching** starts from a choice of the four piece types, each with its own form. A food stop can be vouched as eaten there or from two local sources, each worth half a vouch. A lead is vouched from the leads list, so its source is kept.
 - **A re-check** shows why the piece is doubted, the plans it holds closed, and its recorded facts, each with a Change button. It ends with "I went: it's as recorded" or "It's closed for good".
-- **The leads list** starts with running the search, then lists taken leads (by whom), suggestions, leads found by search, and a count of dismissed ones. A lead is taken ("I'll visit"), vouched or dismissed with a reason.
+- **An outing's page** is where the owner or an insider changes a set outing, makes the weather decision and resolves a failed check.
+- **The leads list** starts with running the search (hidden until the lead search is built), then lists taken leads (by whom), suggestions, leads found by search, and a count of dismissed ones. A lead is taken ("I'll visit"), vouched or dismissed with a reason.
 
 ## Accepted as drawn
 

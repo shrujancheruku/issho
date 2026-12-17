@@ -80,7 +80,7 @@ How the seams are tested, and what CI checks of them, is in [The quality bar and
 
 | Thing | Where | Changed by |
 |---|---|---|
-| City settings, areas, the calendar, lead sources | The database | The owner in the admin; the calendar and lead sources also by insiders in the Making tab. Each change records who and why. A fixture file seeds development and tests only. |
+| City settings, areas, the calendar, lead sources | The database | The owner in the admin; the calendar and lead sources also by insiders in the Making tab. Each change records who and why. Until milestone 7's admin page, they are changed by a reviewed data file loaded by an owner-run command, which writes the staff log; the calendar's dates by an admin RPC. A fixture file seeds development and tests only. |
 | Staff roles | Rows in `staff`'s table, an insider's scoped to a city | The owner. The API reads the role on each staff RPC, so removing one takes effect on the next request. The token says only who the person is and whether the second step was done. |
 | The second sign-in step for staff | A TOTP factor in Supabase Auth | The API requires `aal2` on every admin RPC, and not on the Making tab's ([Technical operations](operations.md#the-second-sign-in-step)). |
 | The app's words | JSON files in the repo, one per display language | A PR. The paid reader reads a preview build before each stage ([Languages](languages.md)). The Go API renders push and email bodies from the same files. |
@@ -107,8 +107,10 @@ Models are called through Vertex AI. Vertex has no one API across model families
 | Need | Service | Notes |
 |---|---|---|
 | The moderator's translation of reports, messages and feedback | Google Cloud Translation, behind `translate.Translator` | The only place personal data is translated. Text is held in memory only and never trained on. A model is not used: its abuse logging can keep flagged prompts for 90 days. Sent the text alone, with no names or IDs. |
-| A place's identity, pin, live hours and closed flag | Google Places, behind `places.Places` | Called only from the Go API, by place ID, shown live and never stored. |
+| A place's identity, pin, live hours and closed flag | Google Places, behind `places.Places` | Called only from the Go API, by place ID, shown live and never stored. Fetched only for signed-in readers; public pages show Issho's own fields and Maps links. |
 | Checking a maker's stated leg minutes | Google Routes | At review only. Nothing is kept but pass or fail. |
+| The plan page's map | Google Maps Static, behind `maps.Static` | An image of the pins and Issho's line. Nothing is stored. Capped like the other paid APIs. |
+| Drawing a stretch in Making | A native map component | Its only use in the app. |
 | Rain in the forecast | Open-Meteo's paid API, behind `forecast.Forecast` | An hourly chance of rain up to 16 days ahead. Its data is CC BY 4.0, so "rain forecast for these hours" is stored with attribution. |
 | Severe-weather warnings | Google's Weather API alerts | Vietnam's official warnings; the only weather data Google has for Vietnam. |
 | Push | Expo's push service, behind `push.Sender` | |

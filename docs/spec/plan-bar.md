@@ -18,7 +18,7 @@ A plan is accurate when all of these hold:
 4. Every leg is **within the walking and ride limits** ([Routes](routes.md)), and the meeting point is a **signed, one-of-a-kind place**. An alley mouth or a stretch of beach is not one, even when it is unambiguous on a map.
 5. **Cost and what to bring** are stated and right within a range.
 
-The five checks run in code **when the plan opens** and **again at the 24-hour mark**. A piece that is doubted or past its re-check date fails them ([Pieces](pieces.md)).
+The five checks run in code **when the plan opens** and **again at the 24-hour mark**. A piece that is doubted or past its re-check date fails them ([Pieces](pieces.md)). A failure at the 24-hour mark is a failed-check item in the queue, due 6 hours before the start: a swap or a change resolves it, and with no act the outing is cancelled with left-waiting priority ([Running Issho](running-issho.md#the-queue)).
 
 ## Compelling
 

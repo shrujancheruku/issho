@@ -61,11 +61,11 @@ A round that ends with no group for a person leaves them **left waiting**. The p
 
 ## How many plans are open
 
-The number of open plans is capped at one per 6 active people, never fewer than 4 (10 of 12 at the Pilot's 60 people, 5 at 30). Plans over the cap stay visible as "opens again soon" with a "tell me" button and take turns: plans with people waiting first, then the better record. The ratio is one worldwide number, revised from Pilot data.
+The number of open plans is capped at one per 6 active people, never fewer than 4 (10 of 12 at the Pilot's 60 people, 5 at 30). Active people are those who signed up or went on an outing in the last 30 days, or are waiting on a round. Plans over the cap stay visible as "opens again soon" with a "tell me" button and take turns: plans with people waiting first, then the better record. The ratio is one worldwide number, revised from Pilot data.
 
 ## The owner approves groups in the Pilot
 
-In the Pilot an outing is **proposed** until the owner approves it; nobody has been told. The owner can approve, remove a person, move a person to another proposed outing of the same plan, or reject. Every edit is checked against the rules above and needs a reason. The owner cannot change the date or the meeting point. With no act in 24 hours the group is invited as proposed.
+In the Pilot an outing is **proposed** until the owner approves it; nobody has been told. The owner can approve, remove a person, move a person to another proposed outing of the same plan, on a time they ticked, or reject. Every edit is checked against the rules above and needs a reason. The owner cannot change the date or the meeting point. With no act in 24 hours the group is invited as proposed.
 
 Approval turns off once the owner has let 20 groups in a row through unchanged. It belongs to the first city's Pilot and does not return in a later city.
 

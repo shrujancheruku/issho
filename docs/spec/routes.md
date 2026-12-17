@@ -73,6 +73,6 @@ The accuracy check refuses to open a plan whose stretch or walk falls outside it
 - No turn-by-turn directions in the app.
 - The plan lists its stops in order with the legs between them ("8 min walk", "12 min ride").
 - Each stop has an "open in Maps" link by place ID.
-- A stretch or walk shows Issho's own line on the map, with its notes and two ends.
+- A stretch or walk shows Issho's own line on the map, a Google Maps Static image, with its notes and two ends.
 - After a ride, the next stop shows its parking note.
 - A plan gets one multi-stop Google Maps link only when every leg is a plain walk. Otherwise links are per leg, in that leg's mode.
